@@ -202,6 +202,99 @@ h1 {
     text-decoration: none;
 }
 
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#community-events {
+    margin: 24px 16px;
+    padding: clamp(24px, 5vw, 40px);
+    border: 1px solid #eee6dc;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff9f1, #f8f5ff 55%, #f0fbf8);
+    box-shadow: 0 12px 32px rgba(76, 63, 50, 0.08);
+}
+
+#community-events .section-heading h2 {
+    color: #4c3f32;
+}
+
+.event-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 170px;
+    overflow: hidden;
+    padding: 20px;
+    border: 1px solid rgba(76, 63, 50, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 5px 16px rgba(76, 63, 50, 0.07);
+    color: #333;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover,
+.event-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(76, 63, 50, 0.13);
+}
+
+.event-card:focus-visible {
+    outline: 3px solid #806b55;
+    outline-offset: 3px;
+}
+
+.event-card:nth-child(1) { background: linear-gradient(145deg, #fff0e6, #fffaf5); }
+.event-card:nth-child(2) { background: linear-gradient(145deg, #e8f7ed, #f8fff9); }
+.event-card:nth-child(3) { background: linear-gradient(145deg, #e9f2ff, #f8fbff); }
+.event-card:nth-child(4) { background: linear-gradient(145deg, #f4eaff, #fcf8ff); }
+
+.event-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 22px;
+}
+
+.event-title {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.event-description {
+    display: block;
+    color: #555;
+    line-height: 1.6;
+}
+
+.register-button {
+    margin-top: 20px;
+    padding: 11px 18px;
+    border: 1px solid #806b55;
+    border-radius: 6px;
+    background: #806b55;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(102, 81, 62, 0.2);
+}
+
+.register-button:hover,
+.register-button:focus-visible {
+    background: #66513e;
+}
+
 .section-block {
     padding: 24px 16px;
     scroll-margin-top: 16px;
@@ -374,7 +467,9 @@ summary::marker { content: ""; }
 
 /* SIGN-IN POPUP */
 
-.login-overlay {
+.login-overlay,
+.registration-overlay,
+.event-details-overlay {
     display: none;
     position: fixed;
     inset: 0;
@@ -385,9 +480,12 @@ summary::marker { content: ""; }
     background: rgba(30,26,22,0.32);
 }
 
-.login-overlay.show { display: flex; }
+.login-overlay.show,
+.registration-overlay.show,
+.event-details-overlay.show { display: flex; }
 
-.login-card {
+.login-card,
+.registration-card {
     position: relative;
     width: 100%;
     max-width: 370px;
@@ -399,6 +497,153 @@ summary::marker { content: ""; }
     background: white;
     box-shadow: 0 14px 45px rgba(0,0,0,0.16);
     animation: loginAppear 0.18s ease-out;
+}
+
+.registration-card { max-width: 520px; }
+
+.event-details-card {
+    overflow: auto;
+    padding: 32px;
+    border-radius: 18px;
+}
+
+.event-banner {
+    position: relative;
+    overflow: hidden;
+    margin: -32px -32px 24px;
+    padding: 32px;
+    border-radius: 18px 18px 0 0;
+    color: white;
+    background: linear-gradient(135deg, #f08a58, #e45b78 55%, #a34a91);
+}
+
+.event-banner::after {
+    position: absolute;
+    right: -30px;
+    bottom: -78px;
+    width: 190px;
+    height: 190px;
+    border: 24px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    content: "";
+}
+
+#eventDetailsOverlay[data-event="Cooking Workshop"] .event-banner {
+    background: linear-gradient(135deg, #f5a623, #ef6a52 60%, #d94f74);
+}
+
+#eventDetailsOverlay[data-event="Photography"] .event-banner {
+    background: linear-gradient(135deg, #338bbd, #536bd5 60%, #8154bd);
+}
+
+#eventDetailsOverlay[data-event="Art Workshop"] .event-banner {
+    background: linear-gradient(135deg, #d85e9d, #995ac8 55%, #6555bd);
+}
+
+.event-banner > * {
+    position: relative;
+    z-index: 1;
+}
+
+.event-banner-eyebrow {
+    margin: 0 0 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.event-banner-icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 12px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 29px;
+}
+
+.event-details-card .event-banner h2 {
+    max-width: 360px;
+    margin: 0 42px 6px 0;
+    color: white;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.event-banner-tagline {
+    max-width: 360px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.event-details-card .login-close {
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.event-details-card .login-close:hover,
+.event-details-card .login-close:focus-visible {
+    background: white;
+}
+
+.event-details-heading {
+    margin: 0 0 10px;
+    color: #4c3f32;
+    font-size: 17px;
+}
+
+.event-highlights {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: #555;
+    line-height: 1.55;
+}
+
+.event-highlights li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.event-highlights li::before {
+    flex: 0 0 auto;
+    color: #e26b62;
+    content: "✦";
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.event-schedule {
+    margin: 20px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fff5dc;
+    color: #6a5532;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.event-details-card .register-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 18px;
+    border-color: #e45b78;
+    background: linear-gradient(100deg, #e45b78, #d9549b);
+    font-weight: 700;
+}
+
+.event-details-card .register-button:hover,
+.event-details-card .register-button:focus-visible {
+    background: linear-gradient(100deg, #cb4866, #bd4287);
 }
 
 @keyframes loginAppear {
@@ -421,12 +666,15 @@ summary::marker { content: ""; }
     cursor: pointer;
 }
 
+.registration-close { font-size: 27px; }
+
 .login-close:hover,
 .login-close:focus-visible {
     background: #f8f6f2;
 }
 
-.login-card h2 {
+.login-card h2,
+.registration-card h2 {
     margin: 4px 0 7px;
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 34px;
@@ -440,10 +688,17 @@ summary::marker { content: ""; }
     line-height: 1.6;
 }
 
+.registration-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
 .auth-form { display: none; }
 .auth-form.active { display: block; }
 
-.login-card label {
+.login-card label,
+.registration-card label {
     display: block;
     margin: 16px 0 7px;
     color: #443c34;
@@ -451,7 +706,11 @@ summary::marker { content: ""; }
     font-weight: 600;
 }
 
-.login-card input {
+.registration-fields label { margin: 0 0 7px; }
+
+.login-card input,
+.registration-card input,
+.registration-card select {
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
@@ -463,9 +722,18 @@ summary::marker { content: ""; }
     font-size: 14px;
 }
 
-.login-card input:focus {
+.login-card input:focus,
+.registration-card input:focus,
+.registration-card select:focus {
     outline: 2px solid rgba(128,107,85,0.18);
     border-color: #806b55;
+}
+
+.privacy-note {
+    margin: 16px 0 0;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 .login-error {
@@ -539,6 +807,8 @@ summary::marker { content: ""; }
     .desktop-menu { display: none; }
     .mobile-menu { display: block; }
 
+    .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
     .gallery-grid,
     .favourite-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -562,7 +832,8 @@ summary::marker { content: ""; }
 
     .story-grid,
     .gallery-grid,
-    .favourite-list {
+    .favourite-list,
+    .event-grid {
         grid-template-columns: 1fr;
     }
 
@@ -580,7 +851,15 @@ summary::marker { content: ""; }
         white-space: nowrap;
     }
 
-    .login-card { padding: 28px 22px; }
+    .login-card,
+    .registration-card { padding: 28px 22px; }
+
+    .registration-fields { grid-template-columns: 1fr; }
+
+    .event-details-card .event-banner {
+        margin: -28px -22px 22px;
+        padding: 28px 22px;
+    }
 }
 </style>
 </head>
@@ -622,7 +901,7 @@ summary::marker { content: ""; }
         <p class="eyebrow">A personal journal</p>
         <h2 id="welcome-heading">Little moments, lovely stories</h2>
         <p>Welcome to my corner of the internet, where I share travels, everyday discoveries, favorite meals, and simple joys.</p>
-        <a class="welcome-link" href="#stories">Explore the stories</a>
+        <a class="welcome-link" href="#community-events">Community Events</a>
     </section>
 
     <nav class="categories" id="categories" aria-label="Blog categories">
@@ -631,6 +910,40 @@ summary::marker { content: ""; }
         <a class="food" href="#food"><span>Food</span></a>
         <a class="beauty" href="#beauty"><span>Beauty</span></a>
     </nav>
+
+    <section class="section-block" id="community-events" aria-labelledby="community-events-heading">
+        <header class="section-heading">
+            <h2 id="community-events-heading">Community Events</h2>
+            <p>Meet new people, learn something fun, and make memories together.</p>
+        </header>
+
+        <div class="event-grid">
+            <button type="button" class="event-card" data-event="Book Club" aria-haspopup="dialog" aria-controls="eventDetailsOverlay">
+                <span class="event-icon" aria-hidden="true">📚</span>
+                <span class="event-title">Book Club</span>
+                <span class="event-description">Share thoughtful conversations and discover your next favorite read.</span>
+            </button>
+            <button type="button" class="event-card" data-event="Cooking Workshop" aria-haspopup="dialog" aria-controls="eventDetailsOverlay">
+                <span class="event-icon" aria-hidden="true">🍳</span>
+                <span class="event-title">Cooking Workshop</span>
+                <span class="event-description">Cook together, learn new recipes, and enjoy good food.</span>
+            </button>
+            <button type="button" class="event-card" data-event="Photography" aria-haspopup="dialog" aria-controls="eventDetailsOverlay">
+                <span class="event-icon" aria-hidden="true">📷</span>
+                <span class="event-title">Photography</span>
+                <span class="event-description">Practice taking memorable photos and find fresh ways to see the everyday.</span>
+            </button>
+            <button type="button" class="event-card" data-event="Art Workshop" aria-haspopup="dialog" aria-controls="eventDetailsOverlay">
+                <span class="event-icon" aria-hidden="true">🎨</span>
+                <span class="event-title">Art Workshop</span>
+                <span class="event-description">Try creative techniques and make art in a relaxed, welcoming space.</span>
+            </button>
+        </div>
+
+        <button type="button" class="register-button" id="openRegistration" aria-haspopup="dialog" aria-controls="registrationOverlay">
+            Register Now
+        </button>
+    </section>
 
     <section class="section-block" id="stories">
         <header class="section-heading">
@@ -729,6 +1042,27 @@ summary::marker { content: ""; }
     </section>
 
 </main>
+
+<!-- COMMUNITY EVENT DETAILS POPUP -->
+
+<div class="event-details-overlay" id="eventDetailsOverlay" aria-hidden="true">
+    <section class="registration-card event-details-card" role="dialog" aria-modal="true" aria-labelledby="eventDetailsTitle">
+        <button type="button" class="login-close registration-close" id="closeEventDetails" aria-label="Close event details">
+            &times;
+        </button>
+        <div class="event-banner">
+            <p class="event-banner-eyebrow">GOOD VIBES, GREAT COMPANY</p>
+            <span class="event-banner-icon" id="eventDetailsIcon" aria-hidden="true"></span>
+            <h2 id="eventDetailsTitle"></h2>
+            <p class="event-banner-tagline" id="eventDetailsTagline"></p>
+        </div>
+        <p class="login-intro" id="eventDetailsSummary"></p>
+        <h3 class="event-details-heading">Here’s what’s in store</h3>
+        <ul class="event-highlights" id="eventDetailsHighlights"></ul>
+        <p class="event-schedule">We’re planning the details now! Date, time, and venue will be announced soon. Choose this event to continue to registration.</p>
+        <button type="button" class="register-button" id="registerForSelectedEvent">Register for this event</button>
+    </section>
+</div>
 
 <!-- BOTTOM NAVIGATION -->
 
@@ -864,6 +1198,63 @@ summary::marker { content: ""; }
     </section>
 </div>
 
+<!-- COMMUNITY EVENT REGISTRATION POPUP -->
+
+<div class="registration-overlay" id="registrationOverlay" aria-hidden="true">
+    <section class="registration-card" role="dialog" aria-modal="true" aria-labelledby="registrationTitle">
+        <button type="button" class="login-close registration-close" id="closeRegistration" aria-label="Close registration window">
+            &times;
+        </button>
+
+        <h2 id="registrationTitle">Register for an event</h2>
+        <p class="login-intro">Tell us a little about yourself and choose an event.</p>
+
+        <form id="registrationForm" novalidate>
+            <div class="registration-fields">
+                <div>
+                    <label for="registrationName">Name</label>
+                    <input id="registrationName" name="name" type="text" autocomplete="name" minlength="2" maxlength="50" pattern="[A-Za-z]+( [A-Za-z]+)*" aria-describedby="registrationNameError" required>
+                    <div class="login-error" id="registrationNameError" aria-live="polite"></div>
+                </div>
+                <div>
+                    <label for="registrationPhone">Phone number</label>
+                    <input id="registrationPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" aria-describedby="registrationPhoneError" required>
+                    <div class="login-error" id="registrationPhoneError" aria-live="polite"></div>
+                </div>
+                <div>
+                    <label for="registrationPan">PAN card number (optional)</label>
+                    <input id="registrationPan" name="pan" type="text" autocomplete="off" maxlength="10" pattern="[A-Z]{3}[PCHFATBLJG][A-Z][0-9]{4}[A-Z]" title="Enter a valid PAN number, or leave blank." aria-describedby="registrationPanError registrationPrivacyNote">
+                    <div class="login-error" id="registrationPanError" aria-live="polite"></div>
+                </div>
+                <div>
+                    <label for="registrationAadhaar">Aadhaar card number (optional)</label>
+                    <input id="registrationAadhaar" name="aadhaar" type="text" inputmode="numeric" autocomplete="off" minlength="12" maxlength="12" pattern="[2-9][0-9]{11}" title="Enter a valid Aadhaar number, or leave blank." aria-describedby="registrationAadhaarError registrationPrivacyNote">
+                    <div class="login-error" id="registrationAadhaarError" aria-live="polite"></div>
+                </div>
+                <div>
+                    <label for="registrationEmail">Email</label>
+                    <input id="registrationEmail" name="email" type="email" autocomplete="email" aria-describedby="registrationEmailError" required>
+                    <div class="login-error" id="registrationEmailError" aria-live="polite"></div>
+                </div>
+                <div>
+                    <label for="registrationEvent">Event selection</label>
+                    <select id="registrationEvent" name="event" aria-describedby="registrationEventError" required>
+                        <option value="">Choose an event</option>
+                        <option>Book Club</option>
+                        <option>Cooking Workshop</option>
+                        <option>Photography</option>
+                        <option>Art Workshop</option>
+                    </select>
+                    <div class="login-error" id="registrationEventError" aria-live="polite"></div>
+                </div>
+            </div>
+            <p class="privacy-note" id="registrationPrivacyNote">PAN and Aadhaar are sensitive information. Only provide them if required by the event organizer. This demo does not send or save your details; connect a secure registration service before collecting personal information.</p>
+            <button type="submit" class="login-submit">Submit Registration</button>
+            <div class="login-status" id="registrationStatus" aria-live="polite"></div>
+        </form>
+    </section>
+</div>
+
 <script>
 
 // OPEN AND CLOSE THE SIGN-IN POPUP
@@ -901,6 +1292,299 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape" && loginOverlay.classList.contains("show")) {
         closeLogin();
     }
+});
+
+const registrationOverlay = document.getElementById("registrationOverlay");
+const openRegistrationButton = document.getElementById("openRegistration");
+const closeRegistrationButton = document.getElementById("closeRegistration");
+const registrationForm = document.getElementById("registrationForm");
+const registrationStatus = document.getElementById("registrationStatus");
+
+function openRegistration() {
+    registrationOverlay.classList.add("show");
+    registrationOverlay.setAttribute("aria-hidden", "false");
+    document.getElementById("registrationName").focus();
+}
+
+function closeRegistration() {
+    registrationOverlay.classList.remove("show");
+    registrationOverlay.setAttribute("aria-hidden", "true");
+    openRegistrationButton.focus();
+}
+
+openRegistrationButton.addEventListener("click", openRegistration);
+closeRegistrationButton.addEventListener("click", closeRegistration);
+
+registrationOverlay.addEventListener("click", function(event) {
+    if (event.target === registrationOverlay) {
+        closeRegistration();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && registrationOverlay.classList.contains("show")) {
+        closeRegistration();
+    }
+});
+
+const eventDetailsOverlay = document.getElementById("eventDetailsOverlay");
+const eventDetailsIcon = document.getElementById("eventDetailsIcon");
+const eventDetailsTitle = document.getElementById("eventDetailsTitle");
+const eventDetailsTagline = document.getElementById("eventDetailsTagline");
+const eventDetailsSummary = document.getElementById("eventDetailsSummary");
+const eventDetailsHighlights = document.getElementById("eventDetailsHighlights");
+const closeEventDetailsButton = document.getElementById("closeEventDetails");
+const registerForSelectedEventButton = document.getElementById("registerForSelectedEvent");
+const communityEvents = {
+    "Book Club": {
+        icon: "📚",
+        tagline: "Turn the last page into a great conversation.",
+        summary: "Settle in with fellow book lovers for a cozy get-together full of favorite moments, fresh ideas, and new reads to add to your list.",
+        highlights: [
+            "Chat about a selected book with fun, easy conversation prompts.",
+            "Share favorite characters, surprising moments, and your own takeaways.",
+            "Swap recommendations and leave with ideas for your next read.",
+            "No literary expertise needed—just bring your curiosity."
+        ]
+    },
+    "Cooking Workshop": {
+        icon: "🍳",
+        tagline: "Good food tastes even better together.",
+        summary: "Roll up your sleeves for a relaxed, hands-on cooking session with tasty ideas, practical tips, and plenty of friendly conversation.",
+        highlights: [
+            "Follow a recipe together, one satisfying step at a time.",
+            "Pick up useful prep tricks and simple cooking techniques.",
+            "Share ideas, learn from one another, and enjoy the process.",
+            "New to cooking? This is a lovely place to start."
+        ]
+    },
+    "Photography": {
+        icon: "📷",
+        tagline: "Find a little magic in the everyday.",
+        summary: "Bring your phone or camera and get ready to notice colors, light, and little details you might usually pass by.",
+        highlights: [
+            "Play with framing, composition, and natural light.",
+            "Try cheerful photo prompts that get you looking from a new angle.",
+            "Share your favorite shots and pick up ideas from the group.",
+            "A phone camera is welcome—no fancy equipment needed."
+        ]
+    },
+    "Art Workshop": {
+        icon: "🎨",
+        tagline: "Make a little mess. Make something lovely.",
+        summary: "Take a creative break, try something new, and enjoy making art in a relaxed space where experimenting is part of the fun.",
+        highlights: [
+            "Explore colors, materials, and beginner-friendly techniques.",
+            "Follow light-hearted creative prompts at your own pace.",
+            "Trade inspiration with a friendly, encouraging group.",
+            "There’s no right or wrong way to make something."
+        ]
+    }
+};
+let eventDetailsTrigger = null;
+let selectedCommunityEvent = "";
+
+function openCommunityEventDetails(eventButton) {
+    selectedCommunityEvent = eventButton.dataset.event;
+    const details = communityEvents[selectedCommunityEvent];
+    eventDetailsOverlay.dataset.event = selectedCommunityEvent;
+    eventDetailsIcon.textContent = details.icon;
+    eventDetailsTitle.textContent = selectedCommunityEvent;
+    eventDetailsTagline.textContent = details.tagline;
+    eventDetailsSummary.textContent = details.summary;
+    eventDetailsHighlights.replaceChildren();
+    details.highlights.forEach(function(highlight) {
+        const item = document.createElement("li");
+        item.textContent = highlight;
+        eventDetailsHighlights.appendChild(item);
+    });
+    eventDetailsTrigger = eventButton;
+    eventDetailsOverlay.classList.add("show");
+    eventDetailsOverlay.setAttribute("aria-hidden", "false");
+    closeEventDetailsButton.focus();
+}
+
+function closeCommunityEventDetails(restoreFocus) {
+    eventDetailsOverlay.classList.remove("show");
+    eventDetailsOverlay.setAttribute("aria-hidden", "true");
+    if (restoreFocus && eventDetailsTrigger) {
+        eventDetailsTrigger.focus();
+    }
+}
+
+document.querySelectorAll(".event-card").forEach(function(eventButton) {
+    eventButton.addEventListener("click", function() {
+        openCommunityEventDetails(eventButton);
+    });
+});
+
+closeEventDetailsButton.addEventListener("click", function() {
+    closeCommunityEventDetails(true);
+});
+
+eventDetailsOverlay.addEventListener("click", function(event) {
+    if (event.target === eventDetailsOverlay) {
+        closeCommunityEventDetails(true);
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && eventDetailsOverlay.classList.contains("show")) {
+        closeCommunityEventDetails(true);
+    }
+});
+
+registerForSelectedEventButton.addEventListener("click", function() {
+    registrationEvent.value = selectedCommunityEvent;
+    closeCommunityEventDetails(false);
+    openRegistration();
+});
+
+const registrationName = document.getElementById("registrationName");
+const registrationPhone = document.getElementById("registrationPhone");
+const registrationPan = document.getElementById("registrationPan");
+const registrationAadhaar = document.getElementById("registrationAadhaar");
+const registrationEmail = document.getElementById("registrationEmail");
+const registrationEvent = document.getElementById("registrationEvent");
+
+function setRegistrationError(input, message) {
+    const error = document.getElementById(input.id + "Error");
+    error.textContent = message;
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+}
+
+function validateRegistrationName() {
+    registrationName.value = registrationName.value.trim();
+    const valid = registrationName.value.length >= 2 &&
+        registrationName.value.length <= 50 &&
+        /^[A-Za-z]+(?: [A-Za-z]+)*$/.test(registrationName.value);
+    return setRegistrationError(
+        registrationName,
+        valid ? "" : "Enter a valid name."
+    );
+}
+
+function validateRegistrationPhone() {
+    const valid = /^[6-9][0-9]{9}$/.test(registrationPhone.value);
+    return setRegistrationError(
+        registrationPhone,
+        valid ? "" : "Enter a valid phone number."
+    );
+}
+
+function validateRegistrationPan() {
+    const valid = registrationPan.value === "" ||
+        /^[A-Z]{3}[PCHFATBLJG][A-Z][0-9]{4}[A-Z]$/.test(registrationPan.value);
+    return setRegistrationError(
+        registrationPan,
+        valid ? "" : "Enter a valid PAN card number."
+    );
+}
+
+function passesAadhaarChecksum(number) {
+    const multiplication = [
+        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+        [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+        [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+        [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+        [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+        [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+        [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+        [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+        [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+    ];
+    const permutation = [
+        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+        [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+        [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+        [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+        [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+        [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+        [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]
+    ];
+    let checksum = 0;
+
+    for (let index = 0; index < number.length; index += 1) {
+        const digit = Number(number[number.length - 1 - index]);
+        checksum = multiplication[checksum][permutation[index % 8][digit]];
+    }
+
+    return checksum === 0;
+}
+
+function validateRegistrationAadhaar() {
+    const value = registrationAadhaar.value;
+    const formatValid = value === "" || /^[2-9][0-9]{11}$/.test(value);
+    const valid = formatValid && (value === "" || passesAadhaarChecksum(value));
+    return setRegistrationError(
+        registrationAadhaar,
+        valid ? "" : "Enter a valid Aadhaar card number."
+    );
+}
+
+function validateRegistrationEmail() {
+    const valid = validateEmail(
+        registrationEmail,
+        document.getElementById("registrationEmailError")
+    );
+    if (!valid) {
+        document.getElementById("registrationEmailError").textContent = "Enter a valid email address.";
+    }
+    return valid;
+}
+
+function validateRegistrationEvent() {
+    return setRegistrationError(
+        registrationEvent,
+        registrationEvent.value ? "" : "Please select an event."
+    );
+}
+
+registrationName.addEventListener("blur", function() {
+    registrationName.value = registrationName.value.trim();
+});
+
+registrationPan.addEventListener("input", function() {
+    registrationPan.value = registrationPan.value.toUpperCase();
+});
+
+registrationForm.querySelectorAll("input, select").forEach(function(input) {
+    function clearRegistrationError() {
+        const error = document.getElementById(input.id + "Error");
+        error.textContent = "";
+        input.removeAttribute("aria-invalid");
+        registrationStatus.textContent = "";
+    }
+
+    input.addEventListener("input", clearRegistrationError);
+    input.addEventListener("change", clearRegistrationError);
+});
+
+registrationForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    registrationStatus.textContent = "";
+
+    const validators = [
+        validateRegistrationName,
+        validateRegistrationPhone,
+        validateRegistrationPan,
+        validateRegistrationAadhaar,
+        validateRegistrationEmail,
+        validateRegistrationEvent
+    ];
+    const valid = validators.map(function(validate) {
+        return validate();
+    }).every(Boolean);
+
+    if (!valid) {
+        registrationForm.querySelector('[aria-invalid="true"]').focus();
+        return;
+    }
+
+    registrationStatus.textContent = "This demo does not send or save registration details. A secure registration service is needed to complete registration.";
 });
 
 
